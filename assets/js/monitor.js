@@ -29,14 +29,17 @@ function estadoSenal(texto, clase) {
 
 function pintarSerie() {
     const tope = Math.ceil(Math.max(100, ...serie.map(l => l.presion_alta)) / 100) * 100;
-    const y = v => 110 - (v / tope) * 100;
-    const s = svg('svg', { viewBox: '0 0 900 125', role: 'img', 'aria-label': 'Presiones en vivo en psi' });
+    const y = v => 112 - (v / tope) * 100;
+    const x = i => 34 + i * (360 / Math.max(12, serie.length - 1));
+    const s = svg('svg', { viewBox: '0 0 400 120', role: 'img', 'aria-label': 'Presiones en vivo en psi' });
     [0, tope / 2, tope].forEach(v => s.append(
-        svg('line', { x1: 40, x2: 900, y1: y(v), y2: y(v), stroke: '#334155' }),
-        svg('text', { x: 20, y: y(v) + 4, class: 'eje' }, v)));
-    [['presion_alta', '#f87171'], ['presion_baja', '#60a5fa']].forEach(([campo, color]) => {
-        const puntos = serie.map((l, i) => `${40 + i * (860 / 59)},${y(l[campo])}`).join(' ');
-        s.append(svg('polyline', { points: puntos, fill: 'none', stroke: color, 'stroke-width': 2.5 }));
+        svg('line', { x1: 34, x2: 394, y1: y(v), y2: y(v), stroke: '#1f2b45' }),
+        svg('text', { x: 15, y: y(v) + 3, class: 'eje' }, v)));
+    [['presion_alta', '#ff7a7a'], ['presion_baja', '#5b9dff']].forEach(([campo, color]) => {
+        const puntos = serie.map((l, i) => `${x(i)},${y(l[campo])}`).join(' ');
+        s.append(
+            svg('polygon', { points: `${x(0)},${y(0)} ${puntos} ${x(serie.length - 1)},${y(0)}`, fill: color, opacity: .12 }),
+            svg('polyline', { points: puntos, fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
     });
     $('serie').replaceChildren(s);
 }
@@ -55,10 +58,12 @@ async function actualizar() {
             const l = enVivo;
             const amb = l.temp_ambiente;
             $('vivoRelojes').replaceChildren(
-                manometro('Lado de alta', l.presion_alta, Math.round(5 * amb + 30), Math.round(8 * amb + 20), 500, '#e34948'),
-                manometro('Lado de baja', l.presion_baja, 35, 55, 150, '#2a78d6'));
+                manometro('Lado de alta', l.presion_alta, Math.round(5 * amb + 30), Math.round(8 * amb + 20), 500, '#ff7a7a'),
+                manometro('Lado de baja', l.presion_baja, 35, 55, 150, '#5b9dff'));
             $('vivoEvap').textContent = `${l.temp_evaporador} °C`;
             $('vivoAmb').textContent = `${l.temp_ambiente} °C`;
+            $('estEvap').textContent = l.temp_evaporador > 8 ? 'Enfría poco' : 'Normal';
+            $('estEvap').className = l.temp_evaporador > 8 ? 'alerta' : 'bien';
             serie.push(l);
             if (serie.length > 60) serie.shift();
             pintarSerie();
@@ -77,6 +82,7 @@ document.querySelectorAll('[data-fuente]').forEach(b => b.addEventListener('clic
     $('serie').replaceChildren();
     $('vivoRelojes').replaceChildren();
     $('vivoEvap').textContent = $('vivoAmb').textContent = '—';
+    $('estEvap').textContent = '';
     $('usar').disabled = true;
     $('escenario').hidden = fuente !== 'SIMULADO';
     document.querySelectorAll('[data-fuente]').forEach(x => x.classList.toggle('activa', x === b));
