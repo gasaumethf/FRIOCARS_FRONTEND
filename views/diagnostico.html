@@ -15,66 +15,114 @@
 
   <header class="top-bar">
     <img src="../assets/Logo/Logo2.png" alt="Logo" width="40" height="40">
-    <div><b>Frío <span>Cars</span></b><small>Sistema Automotriz</small></div>
+    <div class="marca"><b>Frío <span>Cars</span></b><small>Sistema Automotriz</small></div>
+    <nav class="miga"><a href="servicios.html">Servicios</a> › <strong>Diagnóstico IA</strong></nav>
+    <div class="top-card"><small>Motor de IA</small><b class="online">● Activo</b></div>
+    <div class="top-card"><small>Hoy</small><b id="hoy">—</b></div>
   </header>
 
   <main class="main-content">
-    <h1>Diagnóstico <span>de A/C</span></h1>
-    <p class="sub">Ingresa las lecturas del manómetro y los termómetros (refrigerante R-134a).</p>
+    <section class="hero">
+      <div>
+        <span class="pill">Inteligencia artificial · R-134a</span>
+        <h1>Diagnóstico de aire acondicionado</h1>
+        <p>Cuatro lecturas, una respuesta explicada. El sistema aprende de cada falla que confirmas.</p>
+      </div>
+      <div class="kpis">
+        <div><b id="kTotal">–</b><small>Diagnósticos</small></div>
+        <div><b id="kConf">–</b><small>Confirmados</small></div>
+        <div><b id="kAcierto">–</b><small>Acierto confirmado</small></div>
+        <div><b id="kMemoria">–</b><small>Casos en memoria</small></div>
+      </div>
+    </section>
 
     <div class="grid">
       <form id="form" class="card">
-        <h2>Lectura</h2>
+        <h2>📟 Lectura del sistema</h2>
+        <div class="chips" aria-label="Ejemplos">
+          <span class="sub">Probar con:</span>
+          <button type="button" data-v="165,40,5.1,24">Normal</button>
+          <button type="button" data-v="120,25,14,30">Carga baja</button>
+          <button type="button" data-v="10,6,29,30">Sin carga</button>
+          <button type="button" data-v="220,6,19,32">Restricción</button>
+          <button type="button" data-v="120,80,18,30">Compresor</button>
+          <button type="button" data-v="370,70,13,33">Sobrecarga</button>
+        </div>
         <div class="campos">
-          <label>Presión de alta (psi)<input name="presion_alta" type="number" step="0.1" min="0" max="500" required></label>
-          <label>Presión de baja (psi)<input name="presion_baja" type="number" step="0.1" min="0" max="250" required></label>
-          <label>Temp. evaporador (°C)<input name="temp_evaporador" type="number" step="0.1" min="-20" max="60" required></label>
-          <label>Temp. ambiente (°C)<input name="temp_ambiente" type="number" step="0.1" min="0" max="55" required></label>
+          <label class="campo alta">Presión de alta<span><input name="presion_alta" type="number" step="0.1" min="0" max="500" required><i>psi</i></span></label>
+          <label class="campo baja">Presión de baja<span><input name="presion_baja" type="number" step="0.1" min="0" max="250" required><i>psi</i></span></label>
+          <label class="campo">Temp. evaporador<span><input name="temp_evaporador" type="number" step="0.1" min="-20" max="60" required><i>°C</i></span></label>
+          <label class="campo">Temp. ambiente<span><input name="temp_ambiente" type="number" step="0.1" min="0" max="55" required><i>°C</i></span></label>
         </div>
-        <label>Placa (opcional)<input name="placa" maxlength="10"></label>
+        <label>Placa (opcional)<input name="placa" maxlength="10" placeholder="ABC123"></label>
         <label>Observaciones<textarea name="observaciones" maxlength="500" rows="2" placeholder="Ruidos, escarcha, ventilador..."></textarea></label>
-        <label>Cargar lectura externa (.json o .csv)<input id="archivo" type="file" accept=".json,.csv"></label>
-        <div class="fila">
-          <button type="submit" class="btn">Diagnosticar</button>
-          <select id="ejemplo" aria-label="Cargar un ejemplo">
-            <option value="">Cargar ejemplo…</option>
-            <option value="165,40,5.1,24">Sistema normal</option>
-            <option value="120,25,14,30">Carga baja</option>
-            <option value="10,6,29,30">Sin refrigerante</option>
-            <option value="220,6,19,32">Restricción</option>
-            <option value="120,80,18,30">Compresor</option>
-            <option value="370,70,13,33">Sobrecarga</option>
-          </select>
-        </div>
+        <label class="archivo">📎 Cargar lectura externa (.json o .csv)<input id="archivo" type="file" accept=".json,.csv"></label>
+        <button type="submit" class="btn grande">Diagnosticar</button>
         <p id="error" class="error" role="alert"></p>
       </form>
 
-      <section class="card" id="resultado" hidden aria-live="polite">
-        <h2>Resultado</h2>
-        <div class="fila"><strong id="diag" class="diag"></strong><span id="urgencia" class="chip"></span></div>
-        <p id="recomendacion"></p>
-        <p id="segunda" class="sub"></p>
+      <div class="columna">
+        <section class="card vacio" id="vacio">
+          <div class="icono">❄️</div>
+          <h2>Esperando una lectura</h2>
+          <ol class="pasos">
+            <li><b>1. Mide</b> presiones y temperaturas.</li>
+            <li><b>2. Diagnostica</b> y revisa el porqué.</li>
+            <li><b>3. Confirma</b> la falla real para que aprenda.</li>
+          </ol>
+        </section>
 
-        <h3>¿Por qué? Reglas activadas</h3>
-        <ol id="traza"></ol>
+        <section id="resultado" hidden aria-live="polite">
+          <div id="banner" class="banner">
+            <small id="urgencia"></small>
+            <strong id="diag"></strong>
+            <p id="recomendacion"></p>
+          </div>
 
-        <h3>Confirmar (así aprende el sistema)</h3>
-        <label>Falla real encontrada<select id="real"></select></label>
-        <label>Nota de lo que se encontró<input id="nota" maxlength="500"></label>
-        <button type="button" class="btn" id="confirmar">Guardar confirmación</button>
-        <p id="msgConfirma" class="sub"></p>
+          <div class="card">
+            <h2>📊 Lecturas frente a lo normal</h2>
+            <div id="medidores"></div>
+            <p class="sub">La franja verde es el rango esperado. Relación de compresión: <b id="relacion"></b></p>
+          </div>
 
-        <h3>Preguntar al asistente</h3>
-        <div id="chat"></div>
-        <div class="fila">
-          <input id="pregunta" maxlength="500" placeholder="¿Qué reviso primero?" aria-label="Pregunta">
-          <button type="button" class="btn" id="enviar">Enviar</button>
-        </div>
-      </section>
+          <div class="card">
+            <h2>🧠 Cómo llegó a la respuesta</h2>
+            <div id="traza"></div>
+            <div class="opinion">
+              <div class="fila entre"><span>Segunda opinión por casos parecidos: <b id="casos"></b></span><b id="confianza"></b></div>
+              <div class="barra"><div id="barraConf"></div></div>
+              <p id="segunda" class="sub"></p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>✅ Confirmar la falla (así aprende)</h2>
+            <label>Falla real encontrada<select id="real"></select></label>
+            <label>Nota de lo que se encontró<input id="nota" maxlength="500" placeholder="Ej: fuga en la válvula de servicio"></label>
+            <button type="button" class="btn" id="confirmar">Guardar confirmación</button>
+            <p id="msgConfirma" class="sub"></p>
+          </div>
+
+          <div class="card">
+            <h2>💬 Preguntar al asistente</h2>
+            <div class="chips" id="sugeridas">
+              <button type="button">¿Qué reviso primero?</button>
+              <button type="button">¿Qué precauciones debo tener?</button>
+              <button type="button">Explícaselo al cliente</button>
+            </div>
+            <div id="chat"></div>
+            <div class="fila">
+              <input id="pregunta" maxlength="500" placeholder="Escribe tu pregunta" aria-label="Pregunta">
+              <button type="button" class="btn" id="enviar">Enviar</button>
+            </div>
+          </div>
+          <button type="button" class="btn suave" onclick="window.print()">🖨️ Imprimir informe</button>
+        </section>
+      </div>
     </div>
 
     <section class="card">
-      <h2>Historial y aprendizaje</h2>
+      <h2>🗂️ Historial y aprendizaje</h2>
       <p id="metricas" class="sub">Cargando…</p>
       <div class="tabla">
         <table>
