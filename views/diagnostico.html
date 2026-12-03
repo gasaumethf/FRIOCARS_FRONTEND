@@ -79,10 +79,19 @@
             <p id="recomendacion"></p>
           </div>
 
-          <div class="card">
-            <h2>📊 Lecturas frente a lo normal</h2>
-            <div id="medidores"></div>
-            <p class="sub">La franja verde es el rango esperado. Relación de compresión: <b id="relacion"></b></p>
+          <div class="card c-azul">
+            <h2>🧭 Manómetros</h2>
+            <div id="manometros" class="dos"></div>
+          </div>
+
+          <div class="card c-verde">
+            <h2>🕯️ Velas: lectura frente al rango normal</h2>
+            <div class="velas"><div id="velasPsi"></div><div id="velasTemp"></div></div>
+            <div class="leyenda">
+              <span><i style="background:#16a34a"></i>Rango normal</span>
+              <span><i style="background:#0f172a"></i>▶ Tu lectura (● normal, ▲ alto, ▼ bajo)</span>
+            </div>
+            <p class="sub">Relación de compresión: <b id="relacion"></b></p>
           </div>
 
           <div class="card">
@@ -124,6 +133,9 @@
     <section class="card">
       <h2>🗂️ Historial y aprendizaje</h2>
       <p id="metricas" class="sub">Cargando…</p>
+      <h3>Presiones de los últimos diagnósticos (psi)</h3>
+      <div class="leyenda"><span><i style="background:#e34948"></i>Alta</span><span><i style="background:#2a78d6"></i>Baja</span></div>
+      <div id="grafica"></div>
       <div class="tabla">
         <table>
           <thead><tr><th>Fecha</th><th>Placa</th><th>Alta/Baja</th><th>Evap/Amb</th><th>Sistema</th><th>Confirmado</th></tr></thead>

@@ -85,21 +85,97 @@ form.addEventListener('submit', async e => {
     }
 });
 
-function medidor(nombre, valor, unidad, min, max, tope) {
-    const pct = v => Math.max(0, Math.min(100, (v / tope) * 100));
-    const estado = valor < min ? 'Bajo' : valor > max ? 'Alto' : 'Normal';
-    const caja = elemento('div', '', 'medidor');
-    const cab = elemento('div', '', 'fila entre');
-    cab.append(elemento('span', nombre), elemento('b', `${valor} ${unidad} · ${estado}`, estado === 'Normal' ? 'ok' : 'mal'));
-    const pista = elemento('div', '', 'pista');
-    const zona = elemento('div', '', 'zona');
-    zona.style.left = `${pct(min)}%`;
-    zona.style.width = `${pct(max) - pct(min)}%`;
-    const marca = elemento('div', '', 'marca-valor');
-    marca.style.left = `${pct(valor)}%`;
-    pista.append(zona, marca);
-    caja.append(cab, pista, elemento('small', `Esperado: ${min} a ${max} ${unidad}`, 'sub'));
+// ── Gráficas en SVG, sin librerías ─────────────────────
+function svg(tag, atributos = {}, texto) {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(atributos).forEach(([k, v]) => e.setAttribute(k, v));
+    if (texto !== undefined) e.textContent = texto;
+    return e;
+}
+
+const estadoDe = (v, min, max) =>
+    v < min ? { texto: '▼ Bajo', color: '#d97706' }
+        : v > max ? { texto: '▲ Alto', color: '#dc2626' }
+            : { texto: '● Normal', color: '#15803d' };
+
+// Reloj tipo manómetro: ámbar = bajo, verde = normal, rojo = alto
+function manometro(nombre, valor, min, max, tope, color) {
+    const punto = (v, radio) => {
+        const ang = Math.PI * (1 - Math.max(0, Math.min(1, v / tope)));
+        return [110 + radio * Math.cos(ang), 110 - radio * Math.sin(ang)];
+    };
+    const arco = (desde, hasta, trazo) => {
+        const [x1, y1] = punto(desde, 85), [x2, y2] = punto(hasta, 85);
+        return svg('path', { d: `M${x1} ${y1} A85 85 0 0 1 ${x2} ${y2}`, fill: 'none', stroke: trazo, 'stroke-width': 20 });
+    };
+    const estado = estadoDe(valor, min, max);
+    const s = svg('svg', { viewBox: '0 0 220 168', role: 'img', 'aria-label': `${nombre}: ${valor} psi, ${estado.texto}` });
+    s.append(arco(0, min, '#fbbf24'), arco(min, Math.min(max, tope), '#22c55e'), arco(Math.min(max, tope), tope, '#ef4444'));
+    [0, tope / 2, tope].forEach(v => {
+        const [x, y] = punto(v, 60);
+        s.append(svg('text', { x, y: y + 3, class: 'eje' }, v));
+    });
+    const [x, y] = punto(valor, 78);
+    s.append(
+        svg('line', { x1: 110, y1: 110, x2: x, y2: y, stroke: '#0f172a', 'stroke-width': 4, 'stroke-linecap': 'round' }),
+        svg('circle', { cx: 110, cy: 110, r: 8, fill: color }),
+        svg('text', { x: 110, y: 136, class: 'valor' }, `${valor} psi`),
+        svg('text', { x: 110, y: 153, class: 'estado', fill: estado.color }, estado.texto));
+    const caja = elemento('div', '', 'reloj');
+    const titulo = elemento('b', nombre);
+    titulo.style.color = color;
+    caja.append(titulo, s);
     return caja;
+}
+
+// Velas: el cuerpo verde es el rango normal y la marca es la lectura
+function velas(datos, tope, unidad) {
+    const ancho = datos.length * 105 + 40;
+    const y = v => 200 - (Math.max(0, Math.min(tope, v)) / tope) * 170;
+    const s = svg('svg', { viewBox: `0 0 ${ancho} 250`, role: 'img', 'aria-label': `Lecturas en ${unidad} frente al rango normal` });
+    [0, tope / 2, tope].forEach(v => s.append(
+        svg('line', { x1: 34, x2: ancho, y1: y(v), y2: y(v), stroke: '#cbd5e1', 'stroke-width': 1 }),
+        svg('text', { x: 18, y: y(v) + 4, class: 'eje' }, v)));
+    datos.forEach((d, i) => {
+        const x = 90 + i * 105;
+        const estado = estadoDe(d.valor, d.min, d.max);
+        const vela = svg('g');
+        vela.append(
+            svg('title', {}, `${d.nombre}: ${d.valor} ${unidad}. Normal ${d.min} a ${d.max}`),
+            svg('line', { x1: x, x2: x, y1: y(tope), y2: y(0), stroke: d.color, 'stroke-width': 3 }),
+            svg('rect', { x: x - 20, width: 40, y: y(d.max), height: y(d.min) - y(d.max), rx: 4, fill: '#16a34a' }),
+            svg('rect', { x: x - 28, width: 56, y: y(d.valor) - 3, height: 6, rx: 3, fill: '#0f172a' }),
+            svg('path', { d: `M${x - 40} ${y(d.valor) - 7} l11 7 l-11 7 z`, fill: '#0f172a' }),
+            svg('text', { x, y: 219, class: 'nombre' }, d.nombre),
+            svg('text', { x, y: 234, class: 'estado', fill: estado.color }, `${d.valor} ${unidad}`),
+            svg('text', { x, y: 248, class: 'estado', fill: estado.color }, estado.texto));
+        s.append(vela);
+    });
+    return s;
+}
+
+function graficaHistorial(historial) {
+    const ultimos = historial.slice(0, 12).reverse();
+    if (!ultimos.length) {
+        $('grafica').replaceChildren(elemento('p', 'Aún no hay diagnósticos.', 'sub'));
+        return;
+    }
+    const tope = Math.ceil(Math.max(...ultimos.map(d => Number(d.presion_alta)), 100) / 100) * 100;
+    const y = v => 170 - (v / tope) * 150;
+    const s = svg('svg', { viewBox: '0 0 900 195', role: 'img', 'aria-label': 'Presión de alta y de baja de los últimos diagnósticos' });
+    [0, tope / 2, tope].forEach(v => s.append(
+        svg('line', { x1: 40, x2: 900, y1: y(v), y2: y(v), stroke: '#e2e8f0' }),
+        svg('text', { x: 20, y: y(v) + 4, class: 'eje' }, v)));
+    ultimos.forEach((d, i) => {
+        const x = 55 + i * 70;
+        [[d.presion_alta, '#e34948', 'Alta', 0], [d.presion_baja, '#2a78d6', 'Baja', 24]].forEach(([v, color, n, dx]) => {
+            const barra = svg('rect', { x: x + dx, width: 22, y: y(Number(v)), height: 170 - y(Number(v)), rx: 4, fill: color });
+            barra.append(svg('title', {}, `${n}: ${Number(v)} psi · ${bonito(d.diagnostico)}`));
+            s.append(barra);
+        });
+        s.append(svg('text', { x: x + 23, y: 188, class: 'eje' }, d.placa || `#${d.id}`));
+    });
+    $('grafica').replaceChildren(s);
 }
 
 function mostrar(r, l) {
@@ -111,10 +187,14 @@ function mostrar(r, l) {
     $('recomendacion').textContent = r.recomendacion;
 
     const amb = Number(l.temp_ambiente);
-    $('medidores').replaceChildren(
-        medidor('Presión de alta', Number(l.presion_alta), 'psi', Math.round(5 * amb + 30), Math.round(8 * amb + 20), 500),
-        medidor('Presión de baja', Number(l.presion_baja), 'psi', 35, 55, 120),
-        medidor('Evaporador', Number(l.temp_evaporador), '°C', 0, 8, 40));
+    const alta = { nombre: 'Alta', valor: Number(l.presion_alta), min: Math.round(5 * amb + 30), max: Math.round(8 * amb + 20), color: '#e34948' };
+    const baja = { nombre: 'Baja', valor: Number(l.presion_baja), min: 35, max: 55, color: '#2a78d6' };
+    const evap = { nombre: 'Evaporador', valor: Number(l.temp_evaporador), min: 0, max: 8, color: '#0891b2' };
+    $('manometros').replaceChildren(
+        manometro('Lado de alta', alta.valor, alta.min, alta.max, 500, alta.color),
+        manometro('Lado de baja', baja.valor, baja.min, baja.max, 150, baja.color));
+    $('velasPsi').replaceChildren(velas([alta, baja], Math.ceil(Math.max(alta.valor, alta.max) / 100) * 100, 'psi'));
+    $('velasTemp').replaceChildren(velas([evap], 40, '°C'));
     $('relacion').textContent = r.relacion_compresion;
 
     const titulos = { 1: 'Nivel 1 · Hechos observados', 2: 'Nivel 2 · Deducciones', 3: 'Nivel 3 · Diagnóstico' };
@@ -201,6 +281,7 @@ async function cargarHistorial() {
         // 120 casos simulados de base más los confirmados por técnicos
         $('kMemoria').textContent = 120 + metricas.confirmados;
 
+        graficaHistorial(historial);
         $('historial').replaceChildren(...historial.map(d => {
             const tr = document.createElement('tr');
             [new Date(d.fecha).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' }),

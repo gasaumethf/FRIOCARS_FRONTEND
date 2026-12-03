@@ -85,5 +85,29 @@ code{background:var(--pri-lt);color:var(--pri);border-radius:6px;padding:.1rem .
 table{width:100%;border-collapse:collapse;font-size:.8rem}
 th,td{text-align:left;padding:.6rem;border-bottom:1px solid var(--border);white-space:nowrap}
 th{color:var(--muted);font-size:.7rem;text-transform:uppercase}
-@media(max-width:900px){.main-content{margin-left:0;padding:80px 1rem 1rem}#fc-sidebar{display:none}.miga,.top-card{display:none}.kpis{grid-template-columns:1fr 1fr;width:100%}}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.reloj{text-align:center;background:var(--bg);border-radius:14px;padding:.6rem}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{text-anchor:middle;font-family:inherit}
+svg .eje{font-size:10px;fill:#64748b}
+svg .valor{font-size:20px;font-weight:800;fill:#0f172a}
+svg .nombre{font-size:12px;font-weight:700;fill:#0f172a}
+svg .estado{font-size:11px;font-weight:700}
+.velas{display:grid;grid-template-columns:2.5fr 1.45fr;gap:.8rem;align-items:end}
+.leyenda{display:flex;gap:1rem;flex-wrap:wrap;font-size:.75rem;font-weight:600;color:var(--muted)}
+.leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.35rem}
+#grafica{overflow-x:auto}
+#grafica svg{min-width:600px}
+.c-azul{border-top:5px solid #2a78d6}
+.c-verde{border-top:5px solid #16a34a}
+#form{border-top:5px solid #7c3aed}
+.campo{background:#ecfeff}
+.campo.alta{background:#fef2f2}
+.campo.baja{background:#eff6ff}
+#traza~.opinion{background:linear-gradient(90deg,#eff6ff,#f5f3ff)}
+.kpis div:nth-child(1){background:#7c3aed}
+.kpis div:nth-child(2){background:#0f766e}
+.kpis div:nth-child(3){background:#b45309}
+.kpis div:nth-child(4){background:#be185d}
+@media(max-width:900px){.dos,.velas{grid-template-columns:1fr}.main-content{margin-left:0;padding:80px 1rem 1rem}#fc-sidebar{display:none}.miga,.top-card{display:none}.kpis{grid-template-columns:1fr 1fr;width:100%}}
 @media print{#sidebar-container,.top-bar,.hero,#form,.chips,.btn,.grid~section{display:none!important}.main-content{margin:0;padding:0}.grid{display:block}.banner{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
