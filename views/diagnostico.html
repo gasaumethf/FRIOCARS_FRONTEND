@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnóstico IA | Frío Cars</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="../assets/Logo/fabicon.ico">
+  <link rel="stylesheet" href="../assets/css/diagnostico.css">
+</head>
+
+<body>
+  <div id="sidebar-container"></div>
+
+  <header class="top-bar">
+    <img src="../assets/Logo/Logo2.png" alt="Logo" width="40" height="40">
+    <div><b>Frío <span>Cars</span></b><small>Sistema Automotriz</small></div>
+  </header>
+
+  <main class="main-content">
+    <h1>Diagnóstico <span>de A/C</span></h1>
+    <p class="sub">Ingresa las lecturas del manómetro y los termómetros (refrigerante R-134a).</p>
+
+    <div class="grid">
+      <form id="form" class="card">
+        <h2>Lectura</h2>
+        <div class="campos">
+          <label>Presión de alta (psi)<input name="presion_alta" type="number" step="0.1" min="0" max="500" required></label>
+          <label>Presión de baja (psi)<input name="presion_baja" type="number" step="0.1" min="0" max="250" required></label>
+          <label>Temp. evaporador (°C)<input name="temp_evaporador" type="number" step="0.1" min="-20" max="60" required></label>
+          <label>Temp. ambiente (°C)<input name="temp_ambiente" type="number" step="0.1" min="0" max="55" required></label>
+        </div>
+        <label>Placa (opcional)<input name="placa" maxlength="10"></label>
+        <label>Observaciones<textarea name="observaciones" maxlength="500" rows="2" placeholder="Ruidos, escarcha, ventilador..."></textarea></label>
+        <label>Cargar lectura externa (.json o .csv)<input id="archivo" type="file" accept=".json,.csv"></label>
+        <div class="fila">
+          <button type="submit" class="btn">Diagnosticar</button>
+          <select id="ejemplo" aria-label="Cargar un ejemplo">
+            <option value="">Cargar ejemplo…</option>
+            <option value="165,40,5.1,24">Sistema normal</option>
+            <option value="120,25,14,30">Carga baja</option>
+            <option value="10,6,29,30">Sin refrigerante</option>
+            <option value="220,6,19,32">Restricción</option>
+            <option value="120,80,18,30">Compresor</option>
+            <option value="370,70,13,33">Sobrecarga</option>
+          </select>
+        </div>
+        <p id="error" class="error" role="alert"></p>
+      </form>
+
+      <section class="card" id="resultado" hidden aria-live="polite">
+        <h2>Resultado</h2>
+        <div class="fila"><strong id="diag" class="diag"></strong><span id="urgencia" class="chip"></span></div>
+        <p id="recomendacion"></p>
+        <p id="segunda" class="sub"></p>
+
+        <h3>¿Por qué? Reglas activadas</h3>
+        <ol id="traza"></ol>
+
+        <h3>Confirmar (así aprende el sistema)</h3>
+        <label>Falla real encontrada<select id="real"></select></label>
+        <label>Nota de lo que se encontró<input id="nota" maxlength="500"></label>
+        <button type="button" class="btn" id="confirmar">Guardar confirmación</button>
+        <p id="msgConfirma" class="sub"></p>
+
+        <h3>Preguntar al asistente</h3>
+        <div id="chat"></div>
+        <div class="fila">
+          <input id="pregunta" maxlength="500" placeholder="¿Qué reviso primero?" aria-label="Pregunta">
+          <button type="button" class="btn" id="enviar">Enviar</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Historial y aprendizaje</h2>
+      <p id="metricas" class="sub">Cargando…</p>
+      <div class="tabla">
+        <table>
+          <thead><tr><th>Fecha</th><th>Placa</th><th>Alta/Baja</th><th>Evap/Amb</th><th>Sistema</th><th>Confirmado</th></tr></thead>
+          <tbody id="historial"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/sidebar.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/diagnostico.js"></script>
+</body>
+
+</html>

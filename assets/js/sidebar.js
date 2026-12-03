@@ -30,6 +30,7 @@ function filtrarMenuPorRol() {
         trabajador: [
             'servicios.html',
             'Historial.html',
+            'diagnostico.html',
             'carrito.html',
             'Usuarios.html',
             'Reportes.html',

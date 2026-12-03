@@ -16,6 +16,7 @@ const PERMISOS = {
     'inventario.html': ['admin'],
 
     // Admin y trabajador
+    'diagnostico.html': ['admin', 'trabajador'],
     'servicios.html': ['admin', 'trabajador'],
     'Historial.html': ['admin', 'trabajador'],
     'ordenes.html': ['admin', 'trabajador'],
