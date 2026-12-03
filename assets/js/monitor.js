@@ -73,6 +73,13 @@ async function actualizar() {
         estadoSenal('No se pudo consultar el sensor', 'mal');
     }
     $('usar').disabled = !enVivo;
+    publicar();
+}
+
+// Comparte la lectura con la vista 3D
+function publicar() {
+    window.lecturaActual = enVivo;
+    window.dispatchEvent(new Event('lectura'));
 }
 
 document.querySelectorAll('[data-fuente]').forEach(b => b.addEventListener('click', () => {
