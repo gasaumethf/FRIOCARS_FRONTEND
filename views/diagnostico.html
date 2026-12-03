@@ -69,25 +69,8 @@
       <button type="button" class="btn grande" id="usar" disabled>Diagnosticar esta lectura</button>
     </section>
 
-    <section id="vista3d" class="vista3d">
-      <div class="fila entre">
-        <h2>Sistema de aire acondicionado en 3D</h2>
-        <label class="explorar">Explorar fallas <select id="explorar"><option value="NINGUNO">Sin diagnóstico</option><option value="NORMAL">Normal</option><option value="CARGA_BAJA">Carga baja</option><option value="SIN_CARGA">Sin carga</option><option value="SOBRECARGA">Sobrecarga</option><option value="CONDENSACION_DEFICIENTE">Condensación deficiente</option><option value="COMPRESOR_DEFICIENTE">Compresor deficiente</option><option value="RESTRICCION">Restricción</option><option value="VALVULA_EXPANSION_ABIERTA">Válvula muy abierta</option></select></label>
-      </div>
-      <div class="escena">
-        <div id="lienzo3d"></div>
-        <div id="supuesto" class="supuesto" aria-live="polite">
-          <small id="supOrigen"></small>
-          <h3 id="supTitulo"></h3>
-          <p id="supTexto"></p>
-          <p id="supRevisar"></p>
-          <div class="claves"><span><i style="background:#ef4444"></i>Gas caliente a alta presión</span><span><i style="background:#f59e0b"></i>Líquido a alta presión</span><span><i style="background:#22d3ee"></i>Mezcla fría</span><span><i style="background:#3b82f6"></i>Gas a baja presión</span></div>
-          <small>Arrastra para girar. Es una representación del supuesto, no una medición.</small>
-        </div>
-      </div>
-    </section>
-
     <div class="grid">
+      <div class="columna izquierda">
       <form id="form" class="card">
         <h2>Lectura del sistema (sensor o manual)</h2>
         <div class="chips" aria-label="Ejemplos">
@@ -111,6 +94,25 @@
         <button type="submit" class="btn grande">Diagnosticar</button>
         <p id="error" class="error" role="alert"></p>
       </form>
+
+    <section id="vista3d" class="vista3d">
+      <div class="fila entre">
+        <h2>Sistema de aire acondicionado en 3D</h2>
+        <label class="explorar">Explorar fallas <select id="explorar"><option value="NINGUNO">Sin diagnóstico</option><option value="NORMAL">Normal</option><option value="CARGA_BAJA">Carga baja</option><option value="SIN_CARGA">Sin carga</option><option value="SOBRECARGA">Sobrecarga</option><option value="CONDENSACION_DEFICIENTE">Condensación deficiente</option><option value="COMPRESOR_DEFICIENTE">Compresor deficiente</option><option value="RESTRICCION">Restricción</option><option value="VALVULA_EXPANSION_ABIERTA">Válvula muy abierta</option></select></label>
+      </div>
+      <div class="escena">
+        <div id="lienzo3d"></div>
+        <div id="supuesto" class="supuesto" aria-live="polite">
+          <small id="supOrigen"></small>
+          <h3 id="supTitulo"></h3>
+          <p id="supTexto"></p>
+          <p id="supRevisar"></p>
+          <div class="claves"><span><i style="background:#ef4444"></i>Gas caliente a alta presión</span><span><i style="background:#f59e0b"></i>Líquido a alta presión</span><span><i style="background:#22d3ee"></i>Mezcla fría</span><span><i style="background:#3b82f6"></i>Gas a baja presión</span></div>
+          <small>Arrastra para girar. Es una representación del supuesto, no una medición.</small>
+        </div>
+      </div>
+    </section>
+      </div>
 
       <div class="columna">
         <section class="card vacio" id="vacio">
