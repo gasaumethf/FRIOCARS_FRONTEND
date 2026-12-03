@@ -17,7 +17,7 @@
     <img src="../assets/Logo/Logo2.png" alt="Logo" width="40" height="40">
     <div class="marca"><b>Frío <span>Cars</span></b><small>Sistema Automotriz</small></div>
     <nav class="miga"><a href="servicios.html">Servicios</a> › <strong>Diagnóstico IA</strong></nav>
-    <div class="top-card"><small>Motor de IA</small><b class="online">● Activo</b></div>
+    <div class="top-card"><small>Motor de IA</small><b class="online">Activo</b></div>
     <div class="top-card"><small>Hoy</small><b id="hoy">—</b></div>
   </header>
 
@@ -38,7 +38,7 @@
 
     <section class="monitor">
       <div class="fila entre">
-        <h2>📡 Monitor en vivo de sensores</h2>
+        <h2>Monitor en vivo de sensores</h2>
         <div class="fila">
           <div class="pestanas">
             <button type="button" data-fuente="SENSOR">Sensor ESP32</button>
@@ -59,20 +59,37 @@
         <div>
           <div id="vivoRelojes" class="dos"></div>
           <div class="dos temps">
-            <div><small>❄️ Evaporador</small><b id="vivoEvap">—</b></div>
-            <div><small>🌡️ Ambiente</small><b id="vivoAmb">—</b></div>
+            <div><small>Evaporador</small><b id="vivoEvap">—</b></div>
+            <div><small>Ambiente</small><b id="vivoAmb">—</b></div>
           </div>
         </div>
-        <div class="esquema"><svg id="circuito" viewBox="0 0 360 220" role="img" aria-label="Circuito de aire acondicionado"><g data-parte="tubos"><path class="alta" d="M70 150 V70 H125"/><path class="alta" d="M235 70 H290 V150"/><path class="baja" d="M290 150 V175 H235"/><path class="baja" d="M125 175 H70 V150"/></g><g data-parte="compresor"><rect x="15" y="85" width="110" height="50" rx="12"/><text x="70" y="115">Compresor</text></g><g data-parte="condensador"><rect x="125" y="45" width="110" height="50" rx="12"/><text x="180" y="75">Condensador</text></g><g data-parte="valvula"><rect x="235" y="85" width="110" height="50" rx="12"/><text x="290" y="115">Filtro/Válvula</text></g><g data-parte="evaporador"><rect x="125" y="150" width="110" height="50" rx="12"/><text x="180" y="180">Evaporador</text></g></svg><p id="circuitoTexto">Diagnostica para ver la parte afectada</p></div>
       </div>
       <div class="leyenda"><span><i style="background:#f87171"></i>Alta (psi)</span><span><i style="background:#60a5fa"></i>Baja (psi)</span></div>
       <div id="serie"></div>
-      <button type="button" class="btn grande" id="usar" disabled>⚡ Diagnosticar esta lectura</button>
+      <button type="button" class="btn grande" id="usar" disabled>Diagnosticar esta lectura</button>
+    </section>
+
+    <section id="vista3d" class="vista3d">
+      <div class="fila entre">
+        <h2>Sistema de aire acondicionado en 3D</h2>
+        <label class="explorar">Explorar fallas <select id="explorar"><option value="NINGUNO">Sin diagnóstico</option><option value="NORMAL">Normal</option><option value="CARGA_BAJA">Carga baja</option><option value="SIN_CARGA">Sin carga</option><option value="SOBRECARGA">Sobrecarga</option><option value="CONDENSACION_DEFICIENTE">Condensación deficiente</option><option value="COMPRESOR_DEFICIENTE">Compresor deficiente</option><option value="RESTRICCION">Restricción</option><option value="VALVULA_EXPANSION_ABIERTA">Válvula muy abierta</option></select></label>
+      </div>
+      <div class="escena">
+        <div id="lienzo3d"></div>
+        <div id="supuesto" class="supuesto" aria-live="polite">
+          <small id="supOrigen"></small>
+          <h3 id="supTitulo"></h3>
+          <p id="supTexto"></p>
+          <p id="supRevisar"></p>
+          <div class="claves"><span><i style="background:#ef4444"></i>Gas caliente a alta presión</span><span><i style="background:#f59e0b"></i>Líquido a alta presión</span><span><i style="background:#22d3ee"></i>Mezcla fría</span><span><i style="background:#3b82f6"></i>Gas a baja presión</span></div>
+          <small>Arrastra para girar. Es una representación del supuesto, no una medición.</small>
+        </div>
+      </div>
     </section>
 
     <div class="grid">
       <form id="form" class="card">
-        <h2>📟 Lectura del sistema (sensor o manual)</h2>
+        <h2>Lectura del sistema (sensor o manual)</h2>
         <div class="chips" aria-label="Ejemplos">
           <span class="sub">Probar con:</span>
           <button type="button" data-v="165,40,5.1,24">Normal</button>
@@ -90,14 +107,13 @@
         </div>
         <label>Placa (opcional)<input name="placa" maxlength="10" placeholder="ABC123"></label>
         <label>Observaciones<textarea name="observaciones" maxlength="500" rows="2" placeholder="Ruidos, escarcha, ventilador..."></textarea></label>
-        <label class="archivo">📎 Cargar lectura externa (.json o .csv)<input id="archivo" type="file" accept=".json,.csv"></label>
+        <label class="archivo">Cargar lectura externa (.json o .csv)<input id="archivo" type="file" accept=".json,.csv"></label>
         <button type="submit" class="btn grande">Diagnosticar</button>
         <p id="error" class="error" role="alert"></p>
       </form>
 
       <div class="columna">
         <section class="card vacio" id="vacio">
-          <div class="icono">❄️</div>
           <h2>Esperando una lectura</h2>
           <ol class="pasos">
             <li><b>1. Mide</b> presiones y temperaturas.</li>
@@ -114,22 +130,22 @@
           </div>
 
           <div class="card c-azul">
-            <h2>🧭 Manómetros</h2>
+            <h2>Manómetros</h2>
             <div id="manometros" class="dos"></div>
           </div>
 
           <div class="card c-verde">
-            <h2>🕯️ Velas: lectura frente al rango normal</h2>
+            <h2>Velas: lectura frente al rango normal</h2>
             <div class="velas"><div id="velasPsi"></div><div id="velasTemp"></div></div>
             <div class="leyenda">
               <span><i style="background:#16a34a"></i>Rango normal</span>
-              <span><i style="background:#0f172a"></i>▶ Tu lectura (● normal, ▲ alto, ▼ bajo)</span>
+              <span><i style="background:#0f172a"></i>Tu lectura</span>
             </div>
             <p class="sub">Relación de compresión: <b id="relacion"></b></p>
           </div>
 
           <div class="card">
-            <h2>🧠 Cómo llegó a la respuesta</h2>
+            <h2>Cómo llegó a la respuesta</h2>
             <div id="traza"></div>
             <div class="opinion">
               <div class="fila entre"><span>Segunda opinión por casos parecidos: <b id="casos"></b></span><b id="confianza"></b></div>
@@ -139,7 +155,7 @@
           </div>
 
           <div class="card">
-            <h2>✅ Confirmar la falla (así aprende)</h2>
+            <h2>Confirmar la falla (así aprende)</h2>
             <label>Falla real encontrada<select id="real"></select></label>
             <label>Nota de lo que se encontró<input id="nota" maxlength="500" placeholder="Ej: fuga en la válvula de servicio"></label>
             <button type="button" class="btn" id="confirmar">Guardar confirmación</button>
@@ -147,7 +163,7 @@
           </div>
 
           <div class="card">
-            <h2>💬 Preguntar al asistente</h2>
+            <h2>Preguntar al asistente</h2>
             <div class="chips" id="sugeridas">
               <button type="button">¿Qué reviso primero?</button>
               <button type="button">¿Qué precauciones debo tener?</button>
@@ -159,13 +175,13 @@
               <button type="button" class="btn" id="enviar">Enviar</button>
             </div>
           </div>
-          <button type="button" class="btn suave" onclick="window.print()">🖨️ Imprimir informe</button>
+          <button type="button" class="btn suave" onclick="window.print()">Imprimir informe</button>
         </section>
       </div>
     </div>
 
     <section class="card">
-      <h2>🗂️ Historial y aprendizaje</h2>
+      <h2>Historial y aprendizaje</h2>
       <p id="metricas" class="sub">Cargando…</p>
       <h3>Presiones de los últimos diagnósticos (psi)</h3>
       <div class="leyenda"><span><i style="background:#e34948"></i>Alta</span><span><i style="background:#2a78d6"></i>Baja</span></div>
@@ -183,6 +199,7 @@
   <script src="../assets/js/auth.js"></script>
   <script src="../assets/js/diagnostico.js"></script>
   <script src="../assets/js/monitor.js"></script>
+  <script type="module" src="../assets/js/sistema3d.js"></script>
 </body>
 
 </html>

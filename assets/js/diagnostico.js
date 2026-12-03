@@ -102,9 +102,9 @@ function svg(tag, atributos = {}, texto) {
 }
 
 const estadoDe = (v, min, max) =>
-    v < min ? { texto: '▼ Bajo', color: '#d97706' }
-        : v > max ? { texto: '▲ Alto', color: '#dc2626' }
-            : { texto: '● Normal', color: '#15803d' };
+    v < min ? { texto: 'Bajo', color: '#d97706' }
+        : v > max ? { texto: 'Alto', color: '#dc2626' }
+            : { texto: 'Normal', color: '#15803d' };
 
 // Reloj tipo manómetro: ámbar = bajo, verde = normal, rojo = alto
 function manometro(nombre, valor, min, max, tope, color) {

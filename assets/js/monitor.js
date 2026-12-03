@@ -51,7 +51,7 @@ async function actualizar() {
             estadoSenal(d.lectura ? `Sensor sin señal hace ${d.segundos} s` : 'Esperando el módulo de sensores…', 'mal');
         } else {
             enVivo = d.lectura;
-            estadoSenal(fuente === 'SIMULADO' ? '⚠ DATOS SIMULADOS' : '● Sensor conectado', fuente === 'SIMULADO' ? 'sim' : 'ok');
+            estadoSenal(fuente === 'SIMULADO' ? 'DATOS SIMULADOS' : 'Sensor conectado', fuente === 'SIMULADO' ? 'sim' : 'ok');
             const l = enVivo;
             const amb = l.temp_ambiente;
             $('vivoRelojes').replaceChildren(
@@ -91,20 +91,9 @@ $('usar').addEventListener('click', () => {
     form.requestSubmit();
 });
 
-// Resalta en el esquema la parte relacionada con el diagnóstico
+// Muestra en la vista 3D la falla supuesta
 function marcarCircuito(diagnostico) {
-    const partes = {
-        COMPRESOR_DEFICIENTE: ['compresor'], CONDENSACION_DEFICIENTE: ['condensador'],
-        RESTRICCION: ['valvula'], VALVULA_EXPANSION_ABIERTA: ['valvula'],
-        SIN_CARGA: ['tubos'], CARGA_BAJA: ['tubos'], SOBRECARGA: ['tubos'],
-    }[diagnostico] || [];
-    const circuito = $('circuito');
-    circuito.classList.toggle('sano', diagnostico === 'NORMAL');
-    circuito.querySelectorAll('[data-parte]').forEach(p =>
-        p.classList.toggle('falla', partes.includes(p.dataset.parte)));
-    $('circuitoTexto').textContent = diagnostico === 'NORMAL'
-        ? 'Circuito sin fallas detectadas'
-        : `Revisar: ${bonito(diagnostico)}`;
+    window.sistema3d?.mostrar(diagnostico);
 }
 
 actualizar();

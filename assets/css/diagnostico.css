@@ -118,27 +118,33 @@ svg .estado{font-size:11px;font-weight:700}
 .senal.ok{background:#15803d;color:#fff}
 .senal.sim{background:#fbbf24;color:#422006}
 .senal.mal{background:#b91c1c;color:#fff}
-.tablero{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem}
+
 .monitor .reloj{background:#fff;color:#0f172a}
 .temps{margin-top:.6rem}
 .temps div{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:.7rem;text-align:center}
 .temps small{display:block;color:#94a3b8;font-weight:700}
 .temps b{font-size:1.7rem;color:#67e8f9}
-.esquema{background:#0f172a;border:1px solid #334155;border-radius:16px;padding:1rem;display:flex;flex-direction:column;justify-content:center;text-align:center;font-weight:700}
-#circuito path{fill:none;stroke-width:6;stroke-dasharray:10 7;animation:flujo 1s linear infinite}
-#circuito path.alta{stroke:#f87171}
-#circuito path.baja{stroke:#60a5fa}
-#circuito rect{fill:#1e293b;stroke:#64748b;stroke-width:2}
-#circuito text{fill:#f1f5f9;font-size:13px;font-weight:700}
-#circuito.sano rect{stroke:#22c55e;stroke-width:3}
-#circuito g.falla rect{fill:#b91c1c;stroke:#fecaca;animation:alerta .9s ease-in-out infinite alternate}
-#circuito g.falla path{stroke:#fbbf24;stroke-width:9}
 #serie{min-height:40px}
 #serie .eje{fill:#94a3b8}
-@keyframes flujo{to{stroke-dashoffset:-17}}
-@keyframes alerta{to{opacity:.55}}
-@media(prefers-reduced-motion:reduce){#circuito path,#circuito rect{animation:none!important}}
 @media print{.monitor{display:none!important}}
-@media(max-width:1100px){.tablero{grid-template-columns:1fr}}
+.vista3d{scroll-margin-top:80px;background:radial-gradient(circle at 35% 30%,#1e3a8a,#0b1224 70%);color:#e2e8f0;border-radius:22px;padding:1.4rem;display:flex;flex-direction:column;gap:1rem;box-shadow:0 12px 34px rgba(15,23,42,.35)}
+.explorar{display:flex;flex-direction:row;align-items:center;gap:.5rem;font-size:.8rem;color:#94a3b8}
+.explorar select{width:auto;background:#1e293b;color:#e2e8f0;border-color:#334155}
+.escena{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:1rem}
+#lienzo3d{position:relative;height:470px;overflow:hidden;cursor:grab;touch-action:pan-y}
+#lienzo3d canvas{display:block}
+.rotulo{position:absolute;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;font-size:.72rem;font-weight:800;background:rgba(15,23,42,.85);border:1px solid #475569;border-radius:99px;padding:.2rem .6rem}
+.rotulo.mala{background:#b91c1c;border-color:#fecaca;color:#fff}
+.supuesto{background:#0f172a;border:1px solid #334155;border-left:6px solid #64748b;border-radius:16px;padding:1.1rem;display:flex;flex-direction:column;gap:.6rem;justify-content:center}
+.supuesto.con-falla{border-left-color:#ef4444}
+.supuesto.sin-falla{border-left-color:#22c55e}
+.supuesto h3{margin:0;font-size:1.35rem;color:#fff}
+.supuesto p{margin:0}
+.supuesto small{color:#94a3b8;font-weight:700}
+#supRevisar{color:#fde68a;font-weight:700}
+.claves{display:flex;flex-direction:column;gap:.25rem;font-size:.75rem;color:#cbd5e1}
+.claves i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.4rem}
+@media(max-width:1100px){.escena{grid-template-columns:1fr}#lienzo3d{height:360px}}
+@media print{.vista3d{display:none!important}}
 @media(max-width:900px){.dos,.velas{grid-template-columns:1fr}.main-content{margin-left:0;padding:80px 1rem 1rem}#fc-sidebar{display:none}.miga,.top-card{display:none}.kpis{grid-template-columns:1fr 1fr;width:100%}}
 @media print{#sidebar-container,.top-bar,.hero,#form,.chips,.btn,.grid~section{display:none!important}.main-content{margin:0;padding:0}.grid{display:block}.banner{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
