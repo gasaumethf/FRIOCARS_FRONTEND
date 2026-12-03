@@ -37,8 +37,12 @@ function ponerLectura(datos) {
 document.querySelectorAll('[data-v]').forEach(btn => btn.addEventListener('click', () => {
     const v = btn.dataset.v.split(',');
     ponerLectura(Object.fromEntries(CAMPOS.map((c, i) => [c, v[i]])));
+    form.dataset.origen = 'SIMULADO';
     form.requestSubmit();
 }));
+
+// Si el usuario escribe a mano, la lectura deja de ser de sensor o simulada
+form.addEventListener('input', e => { if (CAMPOS.includes(e.target.name)) delete form.dataset.origen; });
 
 // Lectura externa: JSON {presion_alta: ...} o CSV con encabezados iguales
 $('archivo').addEventListener('change', async e => {
@@ -73,9 +77,13 @@ form.addEventListener('submit', async e => {
     $('resultado').hidden = true;
     $('vacio').hidden = false;
     const lectura = Object.fromEntries(new FormData(form));
+    const origen = form.dataset.origen;
+    if (origen) lectura.observaciones = `[${origen}] ${lectura.observaciones}`.trim();
     try {
         actual = await api('', { method: 'POST', body: JSON.stringify(lectura) });
+        actual.simulado = origen === 'SIMULADO';
         mostrar(actual, lectura);
+        marcarCircuito(actual.diagnostico);
         cargarHistorial();
     } catch (err) {
         $('error').textContent = err.message;
@@ -234,7 +242,9 @@ $('confirmar').addEventListener('click', async () => {
             method: 'PATCH',
             body: JSON.stringify({ diagnostico_real: $('real').value, nota: $('nota').value }),
         });
-        $('msgConfirma').textContent = 'Guardado. Este caso ya hace parte de la memoria del sistema.';
+        $('msgConfirma').textContent = actual.simulado
+            ? 'Guardado en el historial. Las lecturas simuladas no entrenan el sistema.'
+            : 'Guardado. Este caso ya hace parte de la memoria del sistema.';
         cargarHistorial();
     } catch (err) {
         $('msgConfirma').textContent = err.message;
@@ -278,8 +288,8 @@ async function cargarHistorial() {
         $('kTotal').textContent = metricas.total;
         $('kConf').textContent = metricas.confirmados;
         $('kAcierto').textContent = metricas.confirmados ? acierto : '—';
-        // 120 casos simulados de base más los confirmados por técnicos
-        $('kMemoria').textContent = 120 + metricas.confirmados;
+        // 120 casos simulados de base más los confirmados de lecturas no simuladas
+        $('kMemoria').textContent = 120 + (metricas.aprendidos ?? metricas.confirmados);
 
         graficaHistorial(historial);
         $('historial').replaceChildren(...historial.map(d => {

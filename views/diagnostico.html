@@ -36,9 +36,43 @@
       </div>
     </section>
 
+    <section class="monitor">
+      <div class="fila entre">
+        <h2>📡 Monitor en vivo de sensores</h2>
+        <div class="fila">
+          <div class="pestanas">
+            <button type="button" data-fuente="SENSOR">Sensor ESP32</button>
+            <button type="button" data-fuente="SIMULADO" class="activa">Simulador</button>
+          </div>
+          <select id="escenario" aria-label="Escenario simulado">
+            <option value="normal">Normal</option>
+            <option value="carga_baja" selected>Carga baja</option>
+            <option value="sin_carga">Sin carga</option>
+            <option value="restriccion">Restricción</option>
+            <option value="compresor">Compresor</option>
+            <option value="sobrecarga">Sobrecarga</option>
+          </select>
+          <span id="senal" class="senal" role="status">Conectando…</span>
+        </div>
+      </div>
+      <div class="tablero">
+        <div>
+          <div id="vivoRelojes" class="dos"></div>
+          <div class="dos temps">
+            <div><small>❄️ Evaporador</small><b id="vivoEvap">—</b></div>
+            <div><small>🌡️ Ambiente</small><b id="vivoAmb">—</b></div>
+          </div>
+        </div>
+        <div class="esquema"><svg id="circuito" viewBox="0 0 360 220" role="img" aria-label="Circuito de aire acondicionado"><g data-parte="tubos"><path class="alta" d="M70 150 V70 H125"/><path class="alta" d="M235 70 H290 V150"/><path class="baja" d="M290 150 V175 H235"/><path class="baja" d="M125 175 H70 V150"/></g><g data-parte="compresor"><rect x="15" y="85" width="110" height="50" rx="12"/><text x="70" y="115">Compresor</text></g><g data-parte="condensador"><rect x="125" y="45" width="110" height="50" rx="12"/><text x="180" y="75">Condensador</text></g><g data-parte="valvula"><rect x="235" y="85" width="110" height="50" rx="12"/><text x="290" y="115">Filtro/Válvula</text></g><g data-parte="evaporador"><rect x="125" y="150" width="110" height="50" rx="12"/><text x="180" y="180">Evaporador</text></g></svg><p id="circuitoTexto">Diagnostica para ver la parte afectada</p></div>
+      </div>
+      <div class="leyenda"><span><i style="background:#f87171"></i>Alta (psi)</span><span><i style="background:#60a5fa"></i>Baja (psi)</span></div>
+      <div id="serie"></div>
+      <button type="button" class="btn grande" id="usar" disabled>⚡ Diagnosticar esta lectura</button>
+    </section>
+
     <div class="grid">
       <form id="form" class="card">
-        <h2>📟 Lectura del sistema</h2>
+        <h2>📟 Lectura del sistema (sensor o manual)</h2>
         <div class="chips" aria-label="Ejemplos">
           <span class="sub">Probar con:</span>
           <button type="button" data-v="165,40,5.1,24">Normal</button>
@@ -148,6 +182,7 @@
   <script src="../assets/js/sidebar.js"></script>
   <script src="../assets/js/auth.js"></script>
   <script src="../assets/js/diagnostico.js"></script>
+  <script src="../assets/js/monitor.js"></script>
 </body>
 
 </html>
